@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학교 선택 AHP 설문</title>
+<meta name="claude:search" content="두 학교를 놓고 AHP(계층분석법)로 결정을 돕는 개인용 설문입니다. 먼저 비교 기준 여섯 가지를 둘씩 짝지어 비교해 가중치와 일관성 비율을 구하고, 다음 단계에서 기준별로 두 학교를 비교해 종합 점수를 냅니다. 결과는 복사해서 메신저로 보낼 수 있습니다. 쌍대비교 설문, 의사결정 도구.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f7,#070f26);--panel:light-dark(#fff,#0f1d42);--ink:light-dark(#0b1f4b,#e8ecf7);--mute:light-dark(#55618a,#9aa6c8);--line:light-dark(#d5dbea,#22345f);--band:#0b1f4b;--acc:#e0115f;--nga:#2b6cff;--wms:#e0115f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display","Noto Sans KR",sans-serif;line-height:1.15;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#fff;padding:28px 0 20px}
+header h1{font-size:clamp(26px,6vw,40px)}
+header p{margin:8px 0 16px;color:#c9d3ee;font-size:15px}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps span{padding:6px 12px;border-radius:99px;background:#1b3270;color:#aebbe0;font-size:14px}
+.steps span.on{background:var(--acc);color:#fff}
+.steps span.done{background:#fff;color:var(--band)}
+</style>
+<header><div class="wrap">
+<h1>학교 선택 AHP 설문</h1>
+<p>NGA와 웨이메이커스쿨, 각자 혼자 답해 주세요. 정답은 없고 본인 생각이 기준이에요.</p>
+<div class="steps" id="steps"><span>1 기준 가중치</span><span>2 학교 비교</span><span>3 결과</span></div>
+</div></header>
+
+<style>
+main{padding:20px 0 60px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 14px}
+.card h2{font-size:22px;margin-bottom:6px}
+.card h3{font-size:17px;margin-bottom:4px}
+.mute{color:var(--mute);font-size:14px}
+.who{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.who button,.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:500}
+.who button.on{background:var(--band);color:#fff;border-color:var(--band)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.crit{margin:8px 0 0;padding:0;list-style:none}
+.crit li{padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.crit b{display:block}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;font-weight:700;font-size:15px;margin-bottom:10px}
+.pair div:last-child{text-align:right}
+.scale{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+.scale button{height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:15px;padding:0}
+.scale button.l{border-color:var(--nga)}
+.scale button.r{border-color:var(--wms)}
+.scale button.on.l,.scale button.on.m{background:var(--nga);color:#fff;border-color:var(--nga)}
+.scale button.on.r{background:var(--wms);color:#fff}
+.scale button.m.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.say{margin-top:8px;font-size:14px;min-height:22px;font-weight:500}
+.notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:8px 0 12px;font-size:14px}
+.notes div{background:var(--bg);border-radius:8px;padding:8px 10px}
+.notes b{display:block;font-size:13px}
+.notes div:first-child b{color:var(--nga)}.notes div:last-child b{color:var(--wms)}
+.prog{font-size:14px;color:var(--mute);margin:0 0 10px}
+.bar{display:grid;grid-template-columns:10em minmax(0,1fr) 3.5em;gap:8px;align-items:center;margin:8px 0;font-size:14px}
+.bar i{display:block;height:18px;border-radius:4px;background:var(--acc)}
+.bar span:last-child{text-align:right;font-weight:700}
+.warn{background:light-dark(#fff0f5,#3a0c22);border-left:4px solid var(--acc);padding:10px 12px;border-radius:6px;font-size:14px;margin-top:12px}
+.ok{background:light-dark(#eef6ff,#0d2550);border-left:4px solid var(--nga);padding:10px 12px;border-radius:6px;font-size:14px;margin-top:12px}
+.big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0}
+.big div{border-radius:12px;padding:14px;color:#fff}
+.big div:first-child{background:var(--nga)}.big div:last-child{background:var(--wms)}
+.big strong{display:block;font-family:"Red Hat Display",sans-serif;font-size:40px;line-height:1.1}
+.split{display:flex;height:22px;border-radius:5px;overflow:hidden;margin-top:4px}
+.split i:first-child{background:var(--nga)}.split i:last-child{background:var(--wms)}
+.brk{margin:10px 0;font-size:14px}
+textarea{width:100%;min-height:150px;font:14px/1.5 ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:10px}
+.hide{display:none}
+</style>
+<main class="wrap">
+
+<style>
+.intro h2{font-size:22px}
+.intro ul{margin:8px 0 0;padding-left:1.2em}
+.intro li{margin:4px 0}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.flow div{background:var(--bg);border-radius:8px;padding:10px;font-size:14px}
+.flow b{display:block;color:var(--acc)}
+</style>
+<section class="card intro" id="intro">
+<h2>AHP란? 큰 고민을 작은 비교로 쪼개는 방법</h2>
+<p>AHP(계층분석법)는 1970년대 수학자 토머스 사티(Thomas Saaty)가 만든 의사결정 방법이에요. "어느 학교가 좋을까?"처럼 따질 게 많은 문제를 한 번에 판단하지 않고, <b>두 가지씩만 비교하는 쉬운 질문 여러 개</b>로 나눠서 답하게 해요.</p>
+<h3 style="margin-top:14px">왜 효과가 있을까요?</h3>
+<ul>
+<li><b>사람은 둘을 비교하는 데 강해요.</b> 여섯 가지를 한꺼번에 점수 매기긴 어렵지만, "이게 저것보다 중요한가?"는 금방 답할 수 있어요.</li>
+<li><b>느낌을 숫자로 바꿔 줘요.</b> 막연한 생각이 "학습 환경 40%, 수학·과학 25%"처럼 눈에 보이게 돼요.</li>
+<li><b>내 답이 앞뒤가 맞는지 검사해 줘요.</b> 일관성 비율이 0.1을 넘으면 답이 서로 어긋났다는 신호라 다시 생각해 볼 수 있어요.</li>
+<li><b>여러 사람 의견을 공정하게 합칠 수 있어요.</b> 엄마, 아빠, 다혁이가 따로 답한 결과를 모아 가족 결론을 낼 수 있어요.</li>
+</ul>
+<h3 style="margin-top:14px">어디에 쓰일까요?</h3>
+<p>대형 국책사업의 예비타당성조사, 기업의 투자·입지 선정, 채용과 협력업체 선택처럼 <b>기준이 여러 개이고 정답이 없는 중요한 결정</b>에 널리 쓰여요. 학교나 진로 선택에도 잘 맞아요.</p>
+<div class="flow"><div><b>1단계</b>기준끼리 비교해 가중치 정하기 (15문항)</div><div><b>2단계</b>기준별로 두 학교 비교 (6문항)</div><div><b>3단계</b>종합 점수 확인하고 결과 보내기</div></div>
+<p class="mute" style="margin-top:10px">7분 정도 걸려요. 다른 가족과 상의하지 말고 본인 생각대로 답해 주세요.</p>
+</section>
+
+<section class="card" id="whoCard">
+<h2>누가 답하나요?</h2>
+<p class="mute">결과를 모을 때 구분하려고 물어봐요.</p>
+<div class="who" id="who"></div>
+</section>
+
+<section id="s1">
+<div class="card">
+<h2>1단계 · 어떤 기준이 더 중요한가요?</h2>
+<p class="mute">두 기준씩 짝지어 비교해요. 왼쪽이 더 중요하면 왼쪽 숫자를, 오른쪽이 더 중요하면 오른쪽 숫자를 눌러 주세요. 가운데 1은 똑같이 중요하다는 뜻이에요.</p>
+<p class="mute">숫자 뜻: 3 조금 더 · 5 꽤 더 · 7 훨씬 더 · 9 압도적으로 더 중요</p>
+<ul class="crit" id="critList"></ul>
+<p class="mute" style="margin-top:10px">학비, 통학 시간, 기독교 교육은 두 학교가 비슷해서 기준에서 뺐어요.</p>
+</div>
+<p class="prog" id="p1"></p>
+<div id="q1"></div>
+<div class="card hide" id="r1"></div>
+</section>
+
+<section id="s2" class="hide">
+<div class="card">
+<h2>2단계 · 기준별로 두 학교 비교</h2>
+<p class="mute">기준마다 어느 학교가 더 나은지 골라 주세요. 왼쪽은 NGA, 오른쪽은 웨이메이커예요. 참고 메모는 지금까지 알아본 내용이니, 본인이 아는 사실과 다르면 본인 판단을 따르세요.</p>
+</div>
+<p class="prog" id="p2"></p>
+<div id="q2"></div>
+<div class="row"><button class="btn" id="back1">← 1단계 결과로</button><button class="btn pri" id="go3" disabled>결과 보기 →</button></div>
+</section>
+
+<section id="s3" class="hide"><div class="card" id="r3"></div></section>
+</main>
+
+<script>
+{
+const C=[
+ {n:'학습 환경 (또래·수업 방식)',s:'학습 환경 (또래·수업 방식)',d:'매일 함께 공부하는 친구가 얼마나 되고 분위기가 어떤가, 선생님이 진도를 나가는 수업인가 스스로 하는 공부인가'},
+ {n:'수학·과학 실력',s:'수학·과학 실력',d:'공대에 필요한 수학·과학 개념과 기초를 실제로 쌓을 수 있는가 (AP 과목의 내용 실력 포함)'},
+ {n:'영어 실력',s:'영어 실력',d:'영어로 공부하고 시험 보는 힘을 키울 수 있는가 (영어 환경, 영어로 치르는 SAT·AP 대비)'},
+ {n:'원서·입시 지원',s:'원서·입시 지원',d:'에세이, 추천서, 대학 선택, 원서 제출을 얼마나 잘 도와주는가'},
+ {n:'졸업장·제도 리스크',s:'졸업장·제도 리스크',d:'학교 제도 자체가 원서에서 유리한가: 미국 졸업장 vs 검정고시, 9학년 성적 처리, 졸업까지 걸리는 기간, 학교 인가, 진학 실적'},
+ {n:'프로젝트·창업 경험',s:'프로젝트·창업 경험',d:'또래와 함께하는 프로젝트, 창업 경험, 에세이에 쓸 재료'}
+];
+const N=[
+ ['월~금 매일 등교 확정. 하루 평균 함께 공부하는 학생 2명 이하. AP 등은 온라인 콘텐츠로 독학 + 선생님 활용','매일 10명 이상의 또래와 함께 공부. 과목별 선생님이 진도를 나가 주는 수업'],
+ ['영어 온라인 콘텐츠로 스스로 공부해야 함','한국 교과(검정고시 체계), 상대평가, 선생님이 진도'],
+ ['수업·콘텐츠가 전부 영어라 매일 영어에 노출(지금은 부담)','한국 교과 중심이라 영어는 따로 챙겨야 함'],
+ ['입시컨설팅을 겸함. 1:1 컨설턴트가 원서 전 과정 지원','선생님들이 SAT·AP·원서를 직접 지원(유학원 없이)'],
+ ['미국 졸업장. 2019년 설립. 프로필상 상위 50위 합격 70%(외부 컨설팅생 포함 수치 주의, 학교 자체 인가는 아님)','검정고시 + 9학년 성적 필요. 고1부터 다녀야 해서 졸업까지 1년 더 걸림. 2021년 설립. 미네르바·토론토·워털루·UC데이비스 진학 사례'],
+ ['프로젝트 팀원을 붙여 주기로 함. 다만 또래 규모가 작음','프로젝트·창업 중심 수업, 또래 협업 많음']
+];
+const K=C.length,RI={3:.58,4:.9,5:1.12,6:1.24,7:1.32}[K];
+const P=[];for(let i=0;i<K;i++)for(let j=i+1;j<K;j++)P.push([i,j]);
+const V=[9,7,5,3,1,1/3,1/5,1/7,1/9],L=[9,7,5,3,1,3,5,7,9];
+const W=['엄마','아빠','다혁'];
+const $=id=>document.getElementById(id);
+let st;
+
+function save(){try{localStorage.setItem('ahp-school-v2',JSON.stringify(st))}catch(e){}}
+function snap(){save()}
+window.claude?.hot?.snapshot?.(()=>st);
+
+function weights(a){
+ const n=K,A=[...Array(n)].map(()=>Array(n).fill(1));
+ P.forEach(([i,j],k)=>{A[i][j]=V[a[k]];A[j][i]=1/V[a[k]]});
+ let w=Array(n).fill(1/n);
+ for(let t=0;t<200;t++){const x=A.map(r=>r.reduce((s,v,k)=>s+v*w[k],0));const s=x.reduce((p,q)=>p+q,0);w=x.map(v=>v/s)}
+ const Aw=A.map(r=>r.reduce((s,v,k)=>s+v*w[k],0));
+ const lam=Aw.reduce((s,v,i)=>s+v/w[i],0)/n;
+ return {w,cr:Math.max(0,(lam-n)/(n-1)/RI)};
+}
+const pct=x=>(x*100).toFixed(1)+'%';
+function sayText(k,a,b){
+ if(k==null)return '아직 선택 안 함';
+ if(k===4)return '두 쪽이 똑같이 중요';
+ const deg={9:'압도적으로',7:'훨씬',5:'꽤',3:'조금'}[L[k]];
+ return (k<4?a:b)+'이(가) '+deg+' 더 '+(b==='웨이메이커'?'나음':'중요')+' ('+L[k]+')';
+}
+function scale(group,idx,val){
+ return '<div class="scale">'+L.map((v,k)=>`<button data-g="${group}" data-i="${idx}" data-k="${k}" class="${k<4?'l':k>4?'r':'m'}${val===k?' on':''}" aria-label="${v}">${v}</button>`).join('')+'</div>';
+}
+
+function render(){
+ $('who').innerHTML=W.map(w=>`<button data-w="${w}" class="${st.who===w?'on':''}">${w}</button>`).join('');
+ const sp=$('steps').children;
+ [...sp].forEach((s,i)=>{s.className=st.step===i+1?'on':st.step>i+1?'done':''});
+ $('intro').classList.toggle('hide',st.step!==1);
+ $('whoCard').classList.toggle('hide',st.step!==1);
+ $('s1').classList.toggle('hide',st.step!==1);
+ $('s2').classList.toggle('hide',st.step!==2);
+ $('s3').classList.toggle('hide',st.step!==3);
+ if(st.step===1)r1();if(st.step===2)r2();if(st.step===3)r3();
+ snap();
+}
+
+function r1(){
+ $('critList').innerHTML=C.map((c,i)=>`<li><b>${i+1}. ${c.n}</b><span class="mute">${c.d}</span></li>`).join('');
+ const done=st.a.filter(x=>x!=null).length;
+ $('p1').textContent=`${done} / ${P.length} 문항 완료`;
+ $('q1').innerHTML=P.map(([i,j],k)=>`<div class="card"><div class="pair"><div>${C[i].s}</div><div>${C[j].s}</div></div>${scale('a',k,st.a[k])}<div class="ends"><span>← ${C[i].s} 더 중요</span><span>${C[j].s} 더 중요 →</span></div><div class="say">${sayText(st.a[k],C[i].s,C[j].s)}</div></div>`).join('')
+ +`<div class="row"><button class="btn pri" id="calc" ${done<P.length?'disabled':''}>가중치 계산하기</button></div>`;
+ const r=$('r1');
+ if(!st.shown1||done<P.length){r.classList.add('hide');return}
+ const {w,cr}=weights(st.a),ord=w.map((v,i)=>i).sort((x,y)=>w[y]-w[x]),mx=Math.max(...w);
+ r.classList.remove('hide');
+ r.innerHTML=`<h2>나의 기준 가중치</h2><p class="mute">큰 순서대로 정렬했어요.</p>`
+ +ord.map((i,n)=>`<div class="bar"><span>${C[i].s}</span><i style="width:${w[i]/mx*100}%"></i><span>${pct(w[i])}</span></div>`).join('')
+ +(cr<0.1?`<div class="ok">일관성 비율 ${cr.toFixed(3)} · 답이 서로 잘 맞아요(0.1 미만이면 좋음).</div>`
+ :`<div class="warn">일관성 비율 ${cr.toFixed(3)} · 답끼리 조금 어긋나요. 예를 들어 A가 B보다, B가 C보다 중요한데 C가 A보다 중요하다고 답했을 수 있어요. 다시 해 보기를 권하지만, 그대로 넘어가도 돼요.</div>`)
+ +`<p class="mute" style="margin-top:12px">순위와 비중이 내 생각과 맞나요?</p><div class="row"><button class="btn" id="redo1">다시 하기</button><button class="btn pri" id="next1">만족해요, 다음 단계 →</button></div>`;
+}
+
+function r2(){
+ const done=st.b.filter(x=>x!=null).length;
+ $('p2').textContent=`${done} / ${K} 문항 완료`;
+ $('q2').innerHTML=C.map((c,k)=>`<div class="card"><h3>${k+1}. ${c.n}</h3><p class="mute" style="margin:0">${c.d}</p><div class="notes"><div><b>NGA</b>${N[k][0]}</div><div><b>웨이메이커</b>${N[k][1]}</div></div>${scale('b',k,st.b[k])}<div class="ends"><span>← NGA가 나음</span><span>웨이메이커가 나음 →</span></div><div class="say">${sayText(st.b[k],'NGA','웨이메이커')}</div></div>`).join('');
+ $('go3').disabled=done<K;
+}
+
+function result(){
+ const {w,cr}=weights(st.a);
+ const loc=st.b.map(k=>{const x=V[k];return x/(1+x)});
+ const nga=w.reduce((s,v,i)=>s+v*loc[i],0);
+ return {w,cr,loc,nga,wms:1-nga};
+}
+
+function r3(){
+ const {w,cr,loc,nga,wms}=result(),ord=w.map((v,i)=>i).sort((x,y)=>w[y]-w[x]);
+ const win=Math.abs(nga-wms)<0.03?'두 학교가 거의 비슷하게 나왔어요.':(nga>wms?'NGA':'웨이메이커')+'가 더 높게 나왔어요.';
+ const txt=`[학교 선택 AHP 결과] 응답자: ${st.who||'미선택'}
+학교 점수: NGA ${pct(nga)} · 웨이메이커 ${pct(wms)}
+기준 가중치: ${ord.map(i=>C[i].s+' '+pct(w[i])).join(' / ')}
+일관성 비율: ${cr.toFixed(3)}
+기준별 NGA:웨이메이커 = ${C.map((c,i)=>c.s+' '+Math.round(loc[i]*100)+':'+Math.round((1-loc[i])*100)).join(' / ')}
+코드: v2|${st.who||'-'}|${st.a.join(',')}|${st.b.join(',')}`;
+ $('r3').innerHTML=`<h2>${st.who?st.who+'의 ':''}결과 · ${win}</h2>
+<div class="big"><div>NGA<strong>${pct(nga)}</strong></div><div>웨이메이커<strong>${pct(wms)}</strong></div></div>
+<p class="mute">기준 가중치 × 기준별 학교 점수를 더한 값이에요. 아래는 기준별 비교예요(가중치 큰 순서).</p>
+${ord.map(i=>`<div class="brk"><b>${C[i].s}</b> <span class="mute">가중치 ${pct(w[i])} · NGA ${Math.round(loc[i]*100)} : 웨이메이커 ${Math.round((1-loc[i])*100)}</span><div class="split"><i style="width:${loc[i]*100}%"></i><i style="width:${(1-loc[i])*100}%"></i></div></div>`).join('')}
+<h3 style="margin-top:18px">결과 보내기</h3>
+<p class="mute">아래 내용을 복사해서 카톡으로 보내 주세요. 세 사람 결과를 모으면 가족 종합 결과를 낼 수 있어요.</p>
+<textarea id="out" readonly>${txt}</textarea>
+<div class="row"><button class="btn pri" id="copy">결과 복사</button><span class="say" id="copied"></span></div>
+<div class="row"><button class="btn" id="redo2">2단계 다시</button><button class="btn" id="redo1b">1단계 다시</button><button class="btn" id="reset">처음부터 다시</button></div>`;
+}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.w){st.who=b.dataset.w;render();return}
+ if(b.dataset.g){const g=b.dataset.g,i=+b.dataset.i,k=+b.dataset.k;st[g][i]=k;if(g==='a')st.shown1=false;
+  const y=b.getBoundingClientRect().top;render();
+  const nb=document.querySelector(`button[data-g="${g}"][data-i="${i}"][data-k="${k}"]`);if(nb)window.scrollBy(0,nb.getBoundingClientRect().top-y);return}
+ switch(b.id){
+  case 'calc':st.shown1=true;render();$('r1').scrollIntoView({behavior:'smooth'});break;
+  case 'redo1':case 'redo1b':st.a=Array(P.length).fill(null);st.shown1=false;st.step=1;render();scrollTo(0,0);break;
+  case 'next1':st.step=2;render();scrollTo(0,0);break;
+  case 'back1':st.step=1;st.shown1=true;render();$('r1').scrollIntoView();break;
+  case 'go3':st.step=3;render();scrollTo(0,0);break;
+  case 'redo2':st.b=Array(K).fill(null);st.step=2;render();scrollTo(0,0);break;
+  case 'reset':st=fresh();render();scrollTo(0,0);break;
+  case 'copy':{const t=$('out').value;const ok=()=>$('copied').textContent='복사했어요';
+   try{navigator.clipboard.writeText(t).then(ok,()=>{$('out').select();$('copied').textContent='글자를 길게 눌러 복사해 주세요'})}catch(err){$('out').select();$('copied').textContent='글자를 길게 눌러 복사해 주세요'}break}
+ }
+});
+
+function fresh(){return {who:null,step:1,a:Array(P.length).fill(null),b:Array(K).fill(null),shown1:false}}
+function start(d){
+ let s=d&&d.a?d:null;
+ if(!s){try{s=JSON.parse(localStorage.getItem('ahp-school-v2'))}catch(e){}}
+ st=s&&Array.isArray(s.a)&&s.a.length===P.length?s:fresh();
+ render();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
